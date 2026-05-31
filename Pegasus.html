@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nebulosa – Estúdio de Escrita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400;1,8..60,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       NEBULOSA – Design System 2026
+       ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* ----- PALETA & VARIÁVEIS ----- */
+    :root {
+      /* Dark mode (default) – Azul-acinzentado profundo com acentos teal/violeta */
+      --bg: #0b0f19;
+      --bg-alt: #0f1522;
+      --surface: #141b2b;
+      --surface2: #1a2335;
+      --surface3: #212d40;
+      --text: #e8edf5;
+      --text-secondary: #8899b4;
+      --text-tertiary: #5b6e89;
+      --accent: #2dd4bf;
+      --accent2: #a78bfa;
+      --accent-glow: rgba(45, 212, 191, 0.25);
+      --accent2-glow: rgba(167, 139, 250, 0.2);
+      --danger: #f87171;
+      --danger-glow: rgba(248, 113, 113, 0.2);
+      --border: #1e2a3d;
+      --border-light: #283549;
+      --glass-bg: rgba(20, 27, 43, 0.7);
+      --glass-border: rgba(255, 255, 255, 0.06);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      --card-shadow: 0 1px 3px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2);
+      --card-shadow-hover: 0 4px 8px rgba(0,0,0,0.4), 0 12px 32px rgba(0,0,0,0.3);
+      --modal-shadow: 0 25px 60px rgba(0,0,0,0.5);
+      --radius-xs: 6px;
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 20px;
+      --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-editor: 'Source Serif 4', 'Lora', Georgia, serif;
+      --font-mono: 'JetBrains Mono', monospace;
+      --backdrop-blur: blur(16px);
+    }
+
+    body.light {
+      --bg: #f4f2ee;
+      --bg-alt: #edeae4;
+      --surface: #ffffff;
+      --surface2: #f8f7f4;
+      --surface3: #eeece6;
+      --text: #1a1d24;
+      --text-secondary: #5c6370;
+      --text-tertiary: #949ba8;
+      --accent: #0891b2;
+      --accent2: #7c3aed;
+      --accent-glow: rgba(8, 145, 178, 0.18);
+      --accent2-glow: rgba(124, 58, 237, 0.15);
+      --danger: #e11d48;
+      --danger-glow: rgba(225, 29, 72, 0.15);
+      --border: #e2ded6;
+      --border-light: #f0ede7;
+      --glass-bg: rgba(255, 255, 255, 0.65);
+      --glass-border: rgba(0, 0, 0, 0.06);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      --card-shadow: 0 1px 2px rgba(0,0,0,0.04), 0 4px 8px rgba(0,0,0,0.04);
+      --card-shadow-hover: 0 2px 4px rgba(0,0,0,0.06), 0 12px 24px rgba(0,0,0,0.08);
+      --modal-shadow: 0 25px 50px rgba(0,0,0,0.15);
+    }
+
+    body {
+      font-family: var(--font-ui);
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      transition: background var(--transition-slow), color var(--transition-slow);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      letter-spacing: -0.01em;
+    }
+
+    /* ----- TIPOGRAFIA ----- */
+    h1, h2, h3, h4 { font-weight: 600; letter-spacing: -0.02em; }
+    h2 { font-size: 1.25rem; }
+    h3 { font-size: 1.1rem; }
+
+    /* ----- SCROLLBAR CUSTOM ----- */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-light); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+    /* ----- ANIMAÇÕES GLOBAIS ----- */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInScale { from { opacity: 0; transform: scale(0.97); } to { opacity: 1; transform: scale(1); } }
+    @keyframes slideInLeft { from { opacity: 0; transform: translateX(-20px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes skeletonPulse { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+    @keyframes shimmer { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+    /* ----- SKELETON LOADING ----- */
+    .skeleton {
+      background: linear-gradient(90deg, var(--surface2) 25%, var(--surface3) 50%, var(--surface2) 75%);
+      background-size: 200% 100%;
+      animation: skeletonPulse 1.8s ease-in-out infinite;
+      border-radius: var(--radius-sm);
+    }
+    .skeleton-text { height: 14px; margin-bottom: 8px; }
+    .skeleton-title { height: 20px; width: 60%; margin-bottom: 12px; }
+    .skeleton-card { height: 140px; border-radius: var(--radius); }
+
+    /* ============================================================
+       LAYOUT PRINCIPAL
+       ============================================================ */
+    .app { display: flex; width: 100%; height: 100vh; overflow: hidden; }
+
+    /* ----- SIDEBAR (Glassmorphism) ----- */
+    .sidebar {
+      width: 270px;
+      background: var(--glass-bg);
+      backdrop-filter: var(--backdrop-blur);
+      -webkit-backdrop-filter: var(--backdrop-blur);
+      border-right: 1px solid var(--glass-border);
+      display: flex;
+      flex-direction: column;
+      padding: 20px 0;
+      flex-shrink: 0;
+      z-index: 10;
+      transition: all var(--transition-slow);
+      box-shadow: var(--glass-shadow);
+    }
+    .sidebar-header {
+      padding: 8px 20px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sidebar-header h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: -0.03em;
+    }
+    .book-list { flex: 1; overflow-y: auto; padding: 10px 6px; }
+    .book-item {
+      padding: 11px 14px;
+      margin: 3px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      border-left: 3px solid transparent;
+      transition: all var(--transition);
+      position: relative;
+    }
+    .book-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-sm);
+      background: var(--accent-glow);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+    .book-item:hover { background: var(--surface2); transform: translateX(3px); }
+    .book-item:hover::before { opacity: 0.5; }
+    .book-item.active {
+      background: var(--surface2);
+      border-left-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent-glow);
+    }
+    .book-title { font-weight: 600; font-size: 0.92rem; }
+    .book-meta { font-size: 0.7rem; color: var(--text-secondary); display: flex; gap: 6px; }
+    .sidebar-actions {
+      padding: 16px 16px 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ----- MAIN ----- */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-alt);
+      transition: background var(--transition-slow);
+    }
+    .main-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      z-index: 5;
+    }
+    .main-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      animation: fadeInUp 0.35s ease;
+    }
+
+    /* ----- CARDS DA BIBLIOTECA ----- */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .book-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: var(--card-shadow);
+      animation: fadeInUp 0.4s ease backwards;
+      position: relative;
+      overflow: hidden;
+    }
+    .book-card:nth-child(1) { animation-delay: 0.03s; }
+    .book-card:nth-child(2) { animation-delay: 0.06s; }
+    .book-card:nth-child(3) { animation-delay: 0.09s; }
+    .book-card:nth-child(4) { animation-delay: 0.12s; }
+    .book-card:nth-child(5) { animation-delay: 0.15s; }
+    .book-card:nth-child(6) { animation-delay: 0.18s; }
+    .book-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--transition);
+      border-radius: 0 0 var(--radius-xs) var(--radius-xs);
+    }
+    .book-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--accent);
+    }
+    .book-card:hover::after { transform: scaleX(1); }
+    .book-card h3 { font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+    .book-card .series {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--accent);
+      opacity: 0.9;
+      margin-top: -2px;
+    }
+    .book-card .categories { font-size: 0.78rem; color: var(--text-secondary); }
+    .book-card .card-footer {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      font-size: 0.7rem;
+      color: var(--text-tertiary);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* ----- LISTA DE CAPÍTULOS ----- */
+    .chapter-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+    .chapter-item {
+      padding: 11px 16px;
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all var(--transition);
+      border: 1px solid transparent;
+      animation: slideInLeft 0.3s ease backwards;
+    }
+    .chapter-item:nth-child(1) { animation-delay: 0.03s; }
+    .chapter-item:nth-child(2) { animation-delay: 0.06s; }
+    .chapter-item:nth-child(3) { animation-delay: 0.09s; }
+    .chapter-item:nth-child(4) { animation-delay: 0.12s; }
+    .chapter-item:hover {
+      background: var(--surface2);
+      border-color: var(--border-light);
+      transform: translateX(3px);
+    }
+    .chapter-item.active {
+      background: var(--accent-glow);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .chapter-title { font-weight: 500; font-size: 0.93rem; }
+
+    /* ============================================================
+       EDITOR
+       ============================================================ */
+    .editor-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      animation: fadeInScale 0.25s ease;
+      box-shadow: var(--card-shadow);
+      transition: box-shadow var(--transition), border-color var(--transition);
+    }
+    .editor-wrapper:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow), var(--card-shadow);
+    }
+    .editor-wrapper.fullscreen {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw; height: 100vh;
+      z-index: 200;
+      border-radius: 0;
+      border: none;
+      margin: 0;
+      box-shadow: none;
+    }
+    .editor-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface2);
+      border-bottom: 1px solid var(--border);
+      z-index: 10;
+    }
+    .tool-group {
+      display: flex;
+      gap: 3px;
+      align-items: center;
+      padding: 0 2px;
+    }
+    .tool-separator {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 4px;
+      border-radius: 1px;
+    }
+    .tool-group button,
+    .tool-group select {
+      padding: 7px 10px;
+      font-size: 0.82rem;
+      border-radius: var(--radius-xs);
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition-fast);
+      font-family: var(--font-ui);
+      font-weight: 500;
+    }
+    .tool-group button:hover {
+      background: var(--surface3);
+      color: var(--text);
+      border-color: var(--border-light);
+    }
+    .tool-group button.active-tool {
+      background: var(--accent);
+      color: #0b0f19;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    .tool-group select {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 8px;
+      font-size: 0.8rem;
+    }
+    .tool-group select:hover { border-color: var(--accent); }
+
+    .editor-area {
+      flex: 1;
+      padding: 32px;
+      overflow-y: auto;
+      outline: none;
+      font-family: var(--font-editor);
+      font-size: 1.2rem;
+      line-height: 1.9;
+      color: var(--text);
+      background: transparent;
+      min-height: 300px;
+      transition: all var(--transition);
+    }
+    .editor-area:empty::before {
+      content: attr(placeholder);
+      color: var(--text-tertiary);
+      pointer-events: none;
+      font-style: italic;
+    }
+    .editor-status {
+      padding: 8px 16px;
+      background: var(--surface2);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-tertiary);
+    }
+    .line-count {
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface3);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      letter-spacing: 0.02em;
+    }
+
+    /* ============================================================
+       BOTÕES GLOBAIS
+       ============================================================ */
+    button {
+      background: var(--surface2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      padding: 8px 14px;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all var(--transition-fast);
+      white-space: nowrap;
+      letter-spacing: -0.01em;
+      position: relative;
+      overflow: hidden;
+    }
+    button:hover {
+      background: var(--surface3);
+      border-color: var(--border-light);
+      transform: translateY(-1px);
+    }
+    button:active { transform: scale(0.96); }
+    button.primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      color: #ffffff;
+      border: none;
+      font-weight: 600;
+      box-shadow: 0 2px 8px var(--accent-glow), 0 1px 3px rgba(0,0,0,0.2);
+      letter-spacing: 0.01em;
+    }
+    button.primary:hover {
+      box-shadow: 0 4px 16px var(--accent-glow), 0 2px 6px rgba(0,0,0,0.25);
+      transform: translateY(-2px);
+    }
+    button.danger {
+      color: var(--danger);
+      border-color: transparent;
+      background: transparent;
+    }
+    button.danger:hover {
+      background: var(--danger-glow);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+    button.icon-only {
+      padding: 7px 9px;
+      border-radius: var(--radius-xs);
+      border: 1px solid transparent;
+      background: transparent;
+    }
+    button.icon-only:hover {
+      background: var(--surface3);
+      border-color: var(--border-light);
+    }
+
+    /* ============================================================
+       INPUTS & SELECTS
+       ============================================================ */
+    input, select, textarea {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xs);
+      padding: 10px 13px;
+      font-family: var(--font-ui);
+      font-size: 0.9rem;
+      color: var(--text);
+      outline: none;
+      transition: all var(--transition-fast);
+      width: 100%;
+    }
+    input::placeholder, textarea::placeholder { color: var(--text-tertiary); }
+    input:hover, select:hover, textarea:hover { border-color: var(--border-light); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      background: var(--surface);
+    }
+
+    /* ============================================================
+       MODAL REFINADO
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      animation: fadeInScale 0.2s ease;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 26px 28px;
+      min-width: 380px;
+      max-width: 92vw;
+      box-shadow: var(--modal-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      animation: fadeInScale 0.25s ease;
+    }
+    .modal h2 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--text) 0%, var(--text-secondary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    /* ============================================================
+       UTILITÁRIOS
+       ============================================================ */
+    .hidden { display: none !important; }
+    .flex-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .mt-3 { margin-top: 20px; }
+    .mb-3 { margin-bottom: 20px; }
+    .small { font-size: 0.8rem; color: var(--text-secondary); }
+    .tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      background: var(--surface3);
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+    }
+    .inspiration-text {
+      font-family: var(--font-editor);
+      font-size: 1.15rem;
+      line-height: 1.7;
+      padding: 16px;
+      border-left: 4px solid var(--accent);
+      background: var(--surface2);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      color: var(--text);
+    }
+    .preview-content {
+      padding: 20px;
+      overflow-y: auto;
+      font-family: var(--font-editor);
+      line-height: 1.8;
+      color: var(--text-secondary);
+      max-height: 200px;
+    }
+
+    /* ============================================================
+       RESPONSIVIDADE
+       ============================================================ */
+    @media (max-width: 768px) {
+      .app { flex-direction: column; }
+      .sidebar {
+        width: 100%;
+        max-height: 38vh;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(20px);
+      }
+      .main-content { padding: 16px; }
+      .grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+      .book-card { padding: 16px; }
+      .editor-toolbar { gap: 4px; padding: 8px 10px; }
+      .tool-group button { padding: 5px 7px; font-size: 0.75rem; }
+      .editor-area { padding: 20px; font-size: 1.05rem; }
+      .modal { min-width: auto; width: 90vw; padding: 22px; }
+    }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      .sidebar { max-height: 32vh; }
+      .main-header { padding: 12px 16px; gap: 8px; }
+      .main-header h2 { font-size: 1rem; }
+      .book-card h3 { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body class="dark">
+  <div class="app" id="app">
+    <!-- Skeleton loading inicial (removido após render) -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="skeleton skeleton-title" style="width:100px;"></div>
+        <div class="skeleton" style="width:32px;height:32px;border-radius:50%;"></div>
+      </div>
+      <div class="book-list" style="padding:12px;">
+        <div class="skeleton skeleton-text" style="width:80%;"></div>
+        <div class="skeleton skeleton-text" style="width:60%;"></div>
+        <div class="skeleton skeleton-text" style="width:75%;"></div>
+        <div class="skeleton skeleton-text" style="width:55%;"></div>
+      </div>
+      <div class="sidebar-actions">
+        <div class="skeleton" style="height:36px;border-radius:8px;"></div>
+        <div class="skeleton" style="height:36px;border-radius:8px;width:60%;"></div>
+      </div>
+    </aside>
+    <main class="main">
+      <div class="main-header">
+        <div class="skeleton" style="width:120px;height:22px;"></div>
+      </div>
+      <div class="main-content">
+        <div class="grid">
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+          <div class="skeleton skeleton-card"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div id="modal-container" class="modal-overlay hidden"></div>
+  <input type="file" id="import-font-input" accept=".ttf,.otf,.woff,.woff2" style="display:none">
+  <input type="file" id="import-file-input" accept=".json" style="display:none">
+
+  <script>
+    (function() {
+      const STORAGE_KEY = 'nebulosa_books';
+      const FONTS_KEY = 'nebulosa_custom_fonts';
+      let books = [];
+      let customFonts = {};
+      const state = {
+        view: 'library',
+        selectedBookId: null,
+        selectedChapterId: null,
+        theme: 'dark',
+        editorFont: 'Source Serif 4',
+        isFullscreen: false
+      };
+
+      // Fontes customizadas
+      function loadCustomFonts() {
+        const saved = localStorage.getItem(FONTS_KEY);
+        customFonts = saved ? JSON.parse(saved) : {};
+        Object.entries(customFonts).forEach(([name, dataUrl]) => registerFont(name, dataUrl));
+      }
+      function saveCustomFonts() { localStorage.setItem(FONTS_KEY, JSON.stringify(customFonts)); }
+      function registerFont(name, dataUrl) {
+        const style = document.createElement('style');
+        style.textContent = `@font-face { font-family: '${name}'; src: url('${dataUrl}'); }`;
+        document.head.appendChild(style);
+      }
+
+      function loadBooks() {
+        const data = localStorage.getItem(STORAGE_KEY);
+        books = data ? JSON.parse(data) : [];
+        if (!Array.isArray(books)) books = [];
+        books.forEach(b => {
+          b.id = b.id || generateId();
+          b.chapters = b.chapters || [];
+          b.categories = b.categories || [];
+          b.series = b.series || '';
+          b.notes = b.notes || '';
+          b.createdAt = b.createdAt || new Date().toISOString();
+          b.updatedAt = b.updatedAt || new Date().toISOString();
+        });
+      }
+      function saveBooks() { localStorage.setItem(STORAGE_KEY, JSON.stringify(books)); }
+      function generateId() { return Date.now().toString(36) + Math.random().toString(36).substr(2, 5); }
+
+      function exportJSON() {
+        const blob = new Blob([JSON.stringify(books, null, 2)], {type: 'application/json'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `nebulosa_backup_${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+      }
+      function importJSON(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const imported = JSON.parse(e.target.result);
+            if (!Array.isArray(imported)) throw new Error('Formato inválido');
+            books = imported;
+            saveBooks();
+            renderAll();
+            closeModal();
+          } catch (err) { alert('Arquivo inválido.'); }
+        };
+        reader.readAsText(file);
+      }
+
+      function getSelectedBook() { return books.find(b => b.id === state.selectedBookId) || null; }
+      function getSelectedChapter() {
+        const book = getSelectedBook();
+        return book ? book.chapters.find(ch => ch.id === state.selectedChapterId) || null : null;
+      }
+
+      const app = document.getElementById('app');
+      const modalContainer = document.getElementById('modal-container');
+
+      function renderAll() {
+        if (!app) return;
+        const book = getSelectedBook();
+        let sidebarHTML = renderSidebar();
+        let mainHTML = '';
+        if (state.view === 'library') mainHTML = renderLibrary();
+        else if (state.view === 'book' && book) mainHTML = renderBookDetail(book);
+        else if (state.view === 'editor' && book && state.selectedChapterId) mainHTML = renderEditor(book);
+        else if (state.view === 'notes' && book) mainHTML = renderNotesEditor(book);
+        else { state.view = 'library'; mainHTML = renderLibrary(); }
+
+        app.innerHTML = `<aside class="sidebar">${sidebarHTML}</aside><main class="main">${mainHTML}</main>`;
+        attachEvents();
+        updateThemeClass();
+      }
+
+      function renderSidebar() {
+        const listHTML = books.map(b => `
+          <div class="book-item ${b.id === state.selectedBookId ? 'active' : ''}" data-action="select-book" data-id="${b.id}">
+            <span class="book-title">📘 ${escapeHTML(b.title) || 'Sem título'}</span>
+            <span class="book-meta">${b.series ? `📚 ${escapeHTML(b.series)} · ` : ''}${b.chapters.length} cap.</span>
+          </div>`).join('');
+        return `
+          <div class="sidebar-header">
+            <h1>Nebulosa</h1>
+            <button id="toggle-theme" class="icon-only">${state.theme === 'dark' ? '☀️' : '🌙'}</button>
+          </div>
+          <div class="book-list">${listHTML || '<p style="padding:20px;color:var(--text-tertiary);">Nenhum livro ainda.</p>'}</div>
+          <div class="sidebar-actions">
+            <button class="primary" data-action="new-book">✨ Novo livro</button>
+            <button data-action="export-data">⬇️ Exportar tudo</button>
+            <button data-action="import-data">⬆️ Importar</button>
+            <button data-action="inspiration">💡 Inspiração</button>
+          </div>`;
+      }
+
+      function renderLibrary() {
+        if (books.length === 0) return `
+          <div class="main-header"><h2>📚 Biblioteca</h2></div>
+          <div class="main-content" style="align-items:center;justify-content:center;">
+            <p style="color:var(--text-tertiary);font-size:1.1rem;">Crie seu primeiro livro e comece a escrever.</p>
+          </div>`;
+        const cards = books.map(b => `
+          <div class="book-card" data-action="select-book" data-id="${b.id}">
+            ${b.series ? `<div class="series">${escapeHTML(b.series)}</div>` : ''}
+            <h3>${escapeHTML(b.title) || 'Sem título'}</h3>
+            <div class="categories">${b.categories.length ? b.categories.map(c => `<span class="tag">${escapeHTML(c)}</span>`).join(' ') : '<span class="tag">sem categoria</span>'}</div>
+            <div class="card-footer">
+              <span>${b.chapters.length} cap.</span>
+              <span>${new Date(b.updatedAt).toLocaleDateString()}</span>
+            </div>
+          </div>`).join('');
+        return `
+          <div class="main-header"><h2>📚 Biblioteca</h2><span class="tag">${books.length} livro(s)</span></div>
+          <div class="main-content"><div class="grid">${cards}</div></div>`;
+      }
+
+      function renderBookDetail(book) {
+        const chapsHTML = book.chapters.map(ch => `
+          <div class="chapter-item ${ch.id === state.selectedChapterId ? 'active' : ''}" data-action="select-chapter" data-id="${ch.id}">
+            <span class="chapter-title">${escapeHTML(ch.title) || 'Capítulo sem título'}</span>
+            <button data-action="delete-chapter" data-id="${ch.id}" class="danger icon-only" style="padding:4px 8px;">🗑️</button>
+          </div>`).join('');
+        const preview = getSelectedChapter()?.content || '';
+        return `
+          <div class="main-header">
+            <button data-action="back-to-library">← Biblioteca</button>
+            <h2>${escapeHTML(book.title)}</h2>
+            <button data-action="edit-book">✏️ Editar</button>
+            <button data-action="open-notes">📓 Anotações</button>
+            <button class="danger" data-action="delete-book">🗑️ Excluir</button>
+          </div>
+          <div class="main-content">
+            <div class="flex-row mb-3"><strong>Série:</strong> ${book.series || '<em>Nenhuma</em>'} · <strong>Categorias:</strong> ${book.categories.length ? book.categories.join(', ') : '<em>Nenhuma</em>'}</div>
+            <div class="flex-row mb-3"><button class="primary" data-action="new-chapter">+ Novo capítulo</button><span class="tag">${book.chapters.length} capítulo(s)</span></div>
+            <div class="chapter-list">${chapsHTML || '<p style="color:var(--text-tertiary);">Nenhum capítulo ainda.</p>'}</div>
+            ${state.selectedChapterId ? `
+            <div class="editor-wrapper mt-3" style="max-height:250px;">
+              <div class="editor-toolbar"><span style="font-weight:500;">Prévia do capítulo</span><button data-action="open-editor">Abrir editor</button></div>
+              <div class="preview-content">${preview || '<em style="color:var(--text-tertiary);">Capítulo vazio...</em>'}</div>
+            </div>` : ''}
+          </div>`;
+      }
+
+      function renderEditor(book) {
+        const chapter = getSelectedChapter();
+        if (!chapter) { state.view = 'book'; return renderAll(); }
+        const content = chapter.content || '';
+        const defaultFonts = ['Source Serif 4', 'Lora', 'Merriweather', 'JetBrains Mono', 'Inter', 'Georgia', 'Arial'];
+        const allFonts = [...defaultFonts, ...Object.keys(customFonts)];
+        const fontOptions = allFonts.map(f => `<option value="${f}" ${state.editorFont === f ? 'selected' : ''}>${f}</option>`).join('');
+        return `
+          <div class="main-header">
+            <button data-action="back-to-book">← Voltar</button>
+            <h2>${escapeHTML(chapter.title)}</h2>
+            <button data-action="edit-chapter-title">✏️ Renomear</button>
+            <button data-action="download-txt">⬇️ TXT</button>
+          </div>
+          <div class="main-content" style="padding:0; flex:1;">
+            <div class="editor-wrapper" id="editor-wrapper">
+              <div class="editor-toolbar">
+                <div class="tool-group">
+                  <select id="font-select">${fontOptions}</select>
+                  <select id="font-size-select">
+                    <option value="0.9rem">P</option><option value="1.15rem" selected>M</option><option value="1.4rem">G</option>
+                  </select>
+                </div>
+                <div class="tool-separator"></div>
+                <div class="tool-group">
+                  <button data-command="bold"><b>N</b></button>
+                  <button data-command="italic"><i>I</i></button>
+                  <button data-command="underline"><u>S</u></button>
+                </div>
+                <div class="tool-separator"></div>
+                <div class="tool-group">
+                  <button data-command="justifyLeft" title="Esquerda">⫷</button>
+                  <button data-command="justifyCenter" title="Centro">⬌</button>
+                  <button data-command="justifyRight" title="Direita">⫸</button>
+                  <button data-command="justifyFull" title="Justificar">⬐</button>
+                </div>
+                <div class="tool-separator"></div>
+                <div class="tool-group">
+                  <button data-command="insertUnorderedList" title="Lista">•</button>
+                  <button data-command="insertOrderedList" title="Lista num.">1.</button>
+                </div>
+                <div style="flex:1;"></div>
+                <div class="tool-group">
+                  <button id="import-font-btn" title="Importar fonte">🔤</button>
+                  <button id="fullscreen-btn" title="Tela cheia">⛶</button>
+                </div>
+              </div>
+              <div id="editor-area" class="editor-area" contenteditable="true" placeholder="Comece sua obra-prima...">${content}</div>
+              <div class="editor-status"><span>Modo foco</span><span class="line-count" id="live-line-count">0 linhas</span></div>
+            </div>
+          </div>`;
+      }
+
+      function renderNotesEditor(book) {
+        const notes = book.notes || '';
+        return `
+          <div class="main-header">
+            <button data-action="back-to-book">← Voltar ao livro</button>
+            <h2>📓 Anotações de ${escapeHTML(book.title)}</h2>
+            <button data-action="download-notes-txt">⬇️ TXT</button>
+          </div>
+          <div class="main-content" style="padding:0; flex:1;">
+            <div class="editor-wrapper" id="editor-wrapper">
+              <div class="editor-toolbar">
+                <div class="tool-group">
+                  <button data-command="bold"><b>N</b></button>
+                  <button data-command="italic"><i>I</i></button>
+                  <button data-command="underline"><u>S</u></button>
+                  <button data-command="justifyLeft">⫷</button>
+                  <button data-command="justifyCenter">⬌</button>
+                  <button data-command="justifyRight">⫸</button>
+                  <button data-command="insertUnorderedList">•</button>
+                  <button data-command="insertOrderedList">1.</button>
+                </div>
+                <div style="flex:1;"></div>
+                <button id="fullscreen-btn" title="Tela cheia">⛶</button>
+              </div>
+              <div id="notes-editor-area" class="editor-area" contenteditable="true" placeholder="Fichas de personagens, ideias de enredo, tudo que sua história precisar...">${notes}</div>
+              <div class="editor-status"><span>Anotações do livro</span><span class="line-count" id="notes-line-count">0 linhas</span></div>
+            </div>
+          </div>`;
+      }
+
+      function escapeHTML(str) {
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
+      }
+
+      // Eventos
+      function attachEvents() {
+        document.querySelectorAll('[data-action]').forEach(el => el.addEventListener('click', handleAction));
+        document.querySelectorAll('[data-command]').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            document.execCommand(btn.dataset.command, false, null);
+            updateToolbarState();
+          });
+        });
+        const fontSelect = document.getElementById('font-select');
+        if (fontSelect) {
+          fontSelect.addEventListener('change', (e) => {
+            state.editorFont = e.target.value;
+            document.execCommand('fontName', false, state.editorFont);
+            const area = document.getElementById('editor-area') || document.getElementById('notes-editor-area');
+            if (area) area.style.fontFamily = `"${state.editorFont}", serif`;
+          });
+        }
+        const fontSizeSelect = document.getElementById('font-size-select');
+        if (fontSizeSelect) {
+          fontSizeSelect.addEventListener('change', (e) => {
+            const size = e.target.value;
+            document.execCommand('fontSize', false, '7');
+            applyFontSize(size);
+          });
+        }
+        document.getElementById('fullscreen-btn')?.addEventListener('click', toggleFullscreen);
+        document.getElementById('import-font-btn')?.addEventListener('click', () => document.getElementById('import-font-input').click());
+        document.getElementById('import-font-input')?.addEventListener('change', handleFontImport);
+        const editorArea = document.getElementById('editor-area');
+        if (editorArea) {
+          editorArea.addEventListener('input', () => onEditorInput('editor-area', 'live-line-count'));
+          editorArea.addEventListener('input', debounce(saveCurrentChapterContent, 1500));
+          editorArea.style.fontFamily = `"${state.editorFont}", serif`;
+          document.addEventListener('keydown', escFullscreen);
+        }
+        const notesArea = document.getElementById('notes-editor-area');
+        if (notesArea) {
+          notesArea.addEventListener('input', () => onEditorInput('notes-editor-area', 'notes-line-count'));
+          notesArea.addEventListener('input', debounce(saveCurrentNotesContent, 1500));
+          notesArea.style.fontFamily = 'var(--font-editor)';
+          document.addEventListener('keydown', escFullscreen);
+        }
+        document.getElementById('toggle-theme')?.addEventListener('click', toggleTheme);
+        document.getElementById('import-file-input')?.addEventListener('change', (e) => {
+          if (e.target.files[0]) importJSON(e.target.files[0]);
+        });
+      }
+
+      function applyFontSize(size) {
+        const sel = window.getSelection();
+        if (sel.rangeCount && !sel.getRangeAt(0).collapsed) {
+          const span = document.createElement('span');
+          span.style.fontSize = size;
+          sel.getRangeAt(0).surroundContents(span);
+        }
+      }
+
+      function toggleFullscreen() {
+        const wrapper = document.getElementById('editor-wrapper');
+        if (!wrapper) return;
+        state.isFullscreen = !state.isFullscreen;
+        wrapper.classList.toggle('fullscreen', state.isFullscreen);
+        document.body.style.overflow = state.isFullscreen ? 'hidden' : '';
+        (document.getElementById('editor-area') || document.getElementById('notes-editor-area'))?.focus();
+      }
+      function escFullscreen(e) { if (e.key === 'Escape' && state.isFullscreen) toggleFullscreen(); }
+
+      function handleFontImport(e) {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const fontName = file.name.replace(/\.[^/.]+$/, "").replace(/[^a-zA-Z0-9]/g, ' ');
+          customFonts[fontName] = ev.target.result;
+          saveCustomFonts();
+          registerFont(fontName, ev.target.result);
+          state.editorFont = fontName;
+          renderAll();
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function handleAction(e) {
+        const action = e.currentTarget.dataset.action;
+        const id = e.currentTarget.dataset.id;
+        switch(action) {
+          case 'select-book': state.selectedBookId = id; state.selectedChapterId = null; state.view = 'book'; renderAll(); break;
+          case 'back-to-library': state.selectedBookId = null; state.view = 'library'; renderAll(); break;
+          case 'back-to-book': state.selectedChapterId = null; state.view = 'book'; renderAll(); break;
+          case 'new-book': openNewBookModal(); break;
+          case 'edit-book': openEditBookModal(); break;
+          case 'delete-book':
+            if (confirm('Excluir este livro e todo o seu conteúdo?')) {
+              books = books.filter(b => b.id !== state.selectedBookId);
+              saveBooks(); state.selectedBookId = null; state.view = 'library'; renderAll();
+            } break;
+          case 'new-chapter': openNewChapterModal(); break;
+          case 'select-chapter': state.selectedChapterId = id; state.view = 'book'; renderAll(); break;
+          case 'delete-chapter': {
+            const book = getSelectedBook();
+            if (book && confirm('Excluir este capítulo?')) {
+              book.chapters = book.chapters.filter(ch => ch.id !== id);
+              if (state.selectedChapterId === id) state.selectedChapterId = null;
+              book.updatedAt = new Date().toISOString(); saveBooks(); renderAll();
+            } break;
+          }
+          case 'open-editor': state.view = 'editor'; renderAll(); break;
+          case 'open-notes': state.view = 'notes'; renderAll(); break;
+          case 'edit-chapter-title': openEditChapterTitleModal(); break;
+          case 'export-data': exportJSON(); break;
+          case 'import-data': document.getElementById('import-file-input').click(); break;
+          case 'inspiration': showInspiration(); break;
+          case 'download-txt': downloadChapterTxt(); break;
+          case 'download-notes-txt': downloadNotesTxt(); break;
+        }
+      }
+
+      function downloadChapterTxt() {
+        const chapter = getSelectedChapter();
+        if (!chapter) return;
+        downloadTextFile(chapter.title || 'capitulo', chapter.content || '');
+      }
+      function downloadNotesTxt() {
+        const book = getSelectedBook();
+        if (!book) return;
+        downloadTextFile('Anotações - ' + book.title, book.notes || '');
+      }
+      function downloadTextFile(filename, htmlContent) {
+        const div = document.createElement('div');
+        div.innerHTML = htmlContent;
+        const text = div.innerText;
+        const blob = new Blob([text], {type: 'text/plain'});
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = filename.replace(/[^a-z0-9]/gi, '_').toLowerCase() + '.txt';
+        a.click();
+      }
+
+      function updateToolbarState() {
+        document.querySelectorAll('[data-command]').forEach(btn => {
+          btn.classList.toggle('active-tool', document.queryCommandState(btn.dataset.command));
+        });
+      }
+
+      function onEditorInput(areaId, countId) {
+        const area = document.getElementById(areaId);
+        const countEl = document.getElementById(countId);
+        if (area && countEl) {
+          const lines = area.innerText ? area.innerText.split('\n').length : 0;
+          countEl.textContent = `${lines} linhas`;
+        }
+        updateToolbarState();
+      }
+
+      function saveCurrentChapterContent() {
+        const area = document.getElementById('editor-area');
+        if (!area) return;
+        const chapter = getSelectedChapter();
+        if (chapter) {
+          chapter.content = area.innerHTML;
+          const book = getSelectedBook();
+          if (book) book.updatedAt = new Date().toISOString();
+          saveBooks();
+        }
+      }
+
+      function saveCurrentNotesContent() {
+        const area = document.getElementById('notes-editor-area');
+        if (!area) return;
+        const book = getSelectedBook();
+        if (book) {
+          book.notes = area.innerHTML;
+          book.updatedAt = new Date().toISOString();
+          saveBooks();
+        }
+      }
+
+      function debounce(fn, delay) {
+        let timer;
+        return (...args) => { clearTimeout(timer); timer = setTimeout(() => fn(...args), delay); };
+      }
+
+      // Modais
+      function openModal(html) {
+        modalContainer.innerHTML = `<div class="modal">${html}</div>`;
+        modalContainer.classList.remove('hidden');
+        modalContainer.querySelector('.modal').addEventListener('click', e => e.stopPropagation());
+        modalContainer.addEventListener('click', closeModal);
+        window.addEventListener('keydown', escClose);
+      }
+      function closeModal() {
+        modalContainer.classList.add('hidden');
+        modalContainer.innerHTML = '';
+        window.removeEventListener('keydown', escClose);
+      }
+      function escClose(e) { if (e.key === 'Escape') closeModal(); }
+
+      function openNewBookModal() {
+        openModal(`
+          <h2>✨ Novo livro</h2>
+          <input id="new-title" placeholder="Título do livro" autofocus>
+          <input id="new-series" placeholder="Série (opcional)">
+          <input id="new-categories" placeholder="Categorias (separadas por vírgula)">
+          <div class="modal-actions"><button onclick="document.getElementById('modal-container').classList.add('hidden')">Cancelar</button><button class="primary" id="save-new-book">Criar</button></div>
+        `);
+        document.getElementById('save-new-book').addEventListener('click', () => {
+          const title = document.getElementById('new-title').value.trim();
+          if (!title) return alert('Título obrigatório');
+          const newBook = {
+            id: generateId(), title,
+            series: document.getElementById('new-series').value.trim(),
+            categories: document.getElementById('new-categories').value.split(',').map(c => c.trim()).filter(Boolean),
+            chapters: [], notes: '',
+            createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()
+          };
+          books.push(newBook); saveBooks();
+          state.selectedBookId = newBook.id; state.view = 'book'; closeModal(); renderAll();
+        });
+      }
+
+      function openEditBookModal() {
+        const book = getSelectedBook(); if (!book) return;
+        openModal(`
+          <h2>✏️ Editar livro</h2>
+          <input id="edit-title" value="${escapeHTML(book.title)}">
+          <input id="edit-series" value="${escapeHTML(book.series || '')}">
+          <input id="edit-categories" value="${book.categories.join(', ')}">
+          <div class="modal-actions"><button onclick="document.getElementById('modal-container').classList.add('hidden')">Cancelar</button><button class="primary" id="save-edit-book">Salvar</button></div>
+        `);
+        document.getElementById('save-edit-book').addEventListener('click', () => {
+          book.title = document.getElementById('edit-title').value.trim();
+          book.series = document.getElementById('edit-series').value.trim();
+          book.categories = document.getElementById('edit-categories').value.split(',').map(c => c.trim()).filter(Boolean);
+          book.updatedAt = new Date().toISOString(); saveBooks(); closeModal(); renderAll();
+        });
+      }
+
+      function openNewChapterModal() {
+        openModal(`
+          <h2>➕ Novo capítulo</h2>
+          <input id="chapter-title" placeholder="Título do capítulo" autofocus>
+          <div class="modal-actions"><button onclick="document.getElementById('modal-container').classList.add('hidden')">Cancelar</button><button class="primary" id="save-chapter">Criar</button></div>
+        `);
+        document.getElementById('save-chapter').addEventListener('click', () => {
+          const title = document.getElementById('chapter-title').value.trim() || 'Capítulo sem título';
+          const book = getSelectedBook(); if (!book) return;
+          book.chapters.push({ id: generateId(), title, content: '' });
+          book.updatedAt = new Date().toISOString(); saveBooks(); closeModal(); renderAll();
+        });
+      }
+
+      function openEditChapterTitleModal() {
+        const chapter = getSelectedChapter(); if (!chapter) return;
+        openModal(`
+          <h2>✏️ Renomear capítulo</h2>
+          <input id="rename-chapter" value="${escapeHTML(chapter.title)}" autofocus>
+          <div class="modal-actions"><button onclick="document.getElementById('modal-container').classList.add('hidden')">Cancelar</button><button class="primary" id="save-rename">Salvar</button></div>
+        `);
+        document.getElementById('save-rename').addEventListener('click', () => {
+          chapter.title = document.getElementById('rename-chapter').value.trim() || 'Capítulo sem título';
+          const book = getSelectedBook(); if (book) book.updatedAt = new Date().toISOString();
+          saveBooks(); closeModal(); renderAll();
+        });
+      }
+
+      function showInspiration() {
+        const prompts = [
+          "Descreva o cheiro da chuva em um planeta distante.",
+          "Um personagem recebe uma carta de seu 'eu' do futuro.",
+          "Duas pessoas se apaixonam sem nunca terem se visto.",
+          "O último livro do mundo está escondido...",
+          "Ela descobriu que podia ouvir os pensamentos dos objetos.",
+          "Uma estrada que leva a cidades que não existem mais.",
+          "Quando a luz se apagou, todos viram o mesmo sonho."
+        ];
+        const p = prompts[Math.floor(Math.random() * prompts.length)];
+        openModal(`<h2>💡 Inspiração</h2><div class="inspiration-text">${p}</div><button class="primary" onclick="document.getElementById('modal-container').classList.add('hidden')">Fechar</button>`);
+      }
+
+      function toggleTheme() {
+        state.theme = state.theme === 'dark' ? 'light' : 'dark';
+        updateThemeClass(); renderAll();
+      }
+      function updateThemeClass() { document.body.classList.toggle('light', state.theme === 'light'); }
+
+      // Init
+      loadBooks();
+      loadCustomFonts();
+      state.theme = 'dark';
+      updateThemeClass();
+      // Pequeno delay para mostrar o skeleton
+      setTimeout(() => { renderAll(); }, 400);
+    })();
+  </script>
+</body>
+</html>
